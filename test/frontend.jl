@@ -7,5 +7,6 @@ using SPIRV, Test
   include("frontend/method_table.jl");
   include("frontend/codegen_julia.jl");
   include("frontend/codegen_spirv.jl");
+  include("frontend/source_recovery.jl");
   include("frontend/shader.jl");
 end;
