@@ -70,7 +70,9 @@ function inferred_code(interp::SPIRVInterpreter, ci::CodeInstance)
   isa(src, CodeInfo) && return src
   isa(src, String) && return CC._uncompressed_ir(ci, src)
   @assert src === nothing
-  ci.rettype
+  # A known return value does not imply that the body can be skipped: it may
+  # still have side effects or throw. Only the constant ABI permits this.
+  CC.use_const_api(ci) || error("No inferred source available for $(get_method_instance(ci)); cannot reconstruct a body without the constant ABI.")
   value = ci.rettype_const
   return CC.codeinfo_for_const(interp, get_method_instance(ci), value)
 end

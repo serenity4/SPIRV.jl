@@ -92,6 +92,9 @@ Everything else is similar to the `NativeInterpreter`.
 
 CC.InferenceParams(si::SPIRVInterpreter) = si.inference_parameters
 CC.OptimizationParams(si::SPIRVInterpreter) = si.optimization_parameters
+# Translation needs inferred bodies even when Julia considers them too expensive
+# to inline. There is no separate codegen cache from which to recover them.
+CC.may_discard_trees(::SPIRVInterpreter) = false
 CC.get_world_counter(si::SPIRVInterpreter) = si.world
 CC.get_inference_cache(si::SPIRVInterpreter) = si.local_cache
 CC.get_inference_world(si::SPIRVInterpreter) = si.world
